@@ -1,0 +1,40 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Spring Security: Step By Step</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    </head>
+
+    <body>
+        <p th:text="|Hello, World!|"/>
+        <ol>
+            <li th:each="country : ${countries}"
+                th:if="${!#strings.isEmpty(country.countryName)}"
+                th:text="${country.countryName}">
+            </li>
+        </ol>
+
+        <!-- Added enctype for multipart, and corrected th:field for file input -->
+        <form th:action="@{/avatar/upload}" th:object="${avatarForm}" method="post"
+              enctype="multipart/form-data">
+
+            <label for="filename">FileName: </label>
+            <input type="text" id="filename" th:field="*{fileName}" />
+
+            <label>File Content: </label>
+            <!-- th:field on file inputs doesn't work well; use name attribute directly -->
+            <input type="file" name="fileContent" />
+
+            <button type="submit">Upload</button>
+        </form>
+
+        <!--
+        <table>
+            <tr th:each="country, iterStat: ${countries}">
+                <td th:text="${iterStat.index + 1}">0</td>
+                <td th:text="${country.countryName}">0</td>
+            </tr>
+        </table>
+        -->
+    </body>
+</html>
